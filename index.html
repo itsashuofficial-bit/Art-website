@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knack of Art | By Ashutosh</title>
+
+  <!-- Google Fonts: Raleway (Light geometric sans matching 'Alice') + Great Vibes (Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Menu Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.35rem 6%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      opacity: 0;
+      animation: navFadeIn 1.1s ease forwards 0.2s;
+    }
+
+    .nav-logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.85rem;
+      text-decoration: none;
+      color: inherit;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-family: "Raleway", sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* 1. Opening Black Hero Section with Increased Opacity background.jpg Texture */
+    .hero-dark {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-texture {
+      position: absolute;
+      inset: 0;
+      background-image: url("background.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: grayscale(10%) contrast(1.05);
+      -webkit-mask-image:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 40%, rgba(0, 0, 0, 0.35) 78%, transparent 100%),
+        linear-gradient(to bottom, black 68%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 40%, rgba(0, 0, 0, 0.35) 78%, transparent 100%),
+        linear-gradient(to bottom, black 68%, transparent 100%);
+      mask-composite: intersect;
+      animation: bgTextureFade 2.2s ease forwards 0.15s;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Balanced dark overlay to preserve readability with stronger background visibility */
+    .hero-dark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.78) 88%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-dark > *:not(.hero-bg-texture) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-text {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1.1s ease forwards 0.25s;
+    }
+
+    .brand-title {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: clamp(3.8rem, 10vw, 7.2rem);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(18px) scale(0.97);
+      animation: titleFadeIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.55s;
+    }
+
+    .byline-text {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      letter-spacing: 0.24em;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1.1s ease forwards 1.15s;
+    }
+
+    /* Subtle Scroll Cue at Bottom of Dark Screen */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: cueFadeIn 1s ease forwards 1.6s;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, currentColor, transparent);
+      animation: pulseLine 2s infinite ease-in-out;
+    }
+
+    /* 2. Transition Zone (Smooth Black -> White scroll runway) */
+    .transition-runway {
+      height: 40vh;
+    }
+
+    /* 3. White Canvas Sections Below */
+    .canvas-light {
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 6% 2rem;
+    }
+
+    /* Split Editorial Section: Left Artist Photo + Right Quote & Bio */
+    .intro-section {
+      min-height: 85vh;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      padding: 4rem 0;
+    }
+
+    .intro-left-box {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      opacity: 0;
+      transform: translateX(-75px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-left-box.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .artist-photo-fade {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 16%, black 82%, transparent 100%),
+        linear-gradient(to right, black 68%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, black 16%, black 82%, transparent 100%),
+        linear-gradient(to right, black 68%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .intro-right-box {
+      max-width: 640px;
+      justify-self: end;
+      text-align: right;
+      opacity: 0;
+      transform: translateX(75px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-right-box.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .art-quote {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.4rem;
+    }
+
+    .quote-divider {
+      width: 85px;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.3;
+      margin-left: auto;
+      margin-bottom: 1.75rem;
+    }
+
+    .artist-bio {
+      font-family: "Raleway", sans-serif;
+      font-weight: 300;
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.75rem;
+      opacity: 0.88;
+    }
+
+    .artist-bio a,
+    .custom-inquiry a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+      font-weight: 400;
+      transition: opacity 0.25s ease;
+    }
+
+    .artist-bio a:hover,
+    .custom-inquiry a:hover {
+      opacity: 0.6;
+    }
+
+    .custom-inquiry {
+      font-family: "Raleway", sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 1.35vw, 1.05rem);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+
+    .custom-heading {
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+      opacity: 0.7;
+    }
+
+    /* 4. Store Section: Bottom-to-Up Slider & Sequential Elevation */
+    .store-section {
+      min-height: 95vh;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 0 4rem;
+    }
+
+    .store-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .store-header h2 {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.3;
+      margin: 0 auto 1rem;
+    }
+
+    .store-subtext {
+      font-weight: 300;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      opacity: 0.65;
+    }
+
+    /* Unified Bottom-to-Up Fade-In Wrapper for All Paintings */
+    .gallery-reveal-wrapper {
+      width: 100%;
+      position: relative;
+      opacity: 0;
+      transform: translateY(70px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-reveal-wrapper.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Horizontal Scrollable Lineup */
+    .paintings-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.75rem, 3.5vw, 3rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 3rem max(2rem, calc(50% - 175px)) 3.5rem max(1.5rem, 4%);
+      scrollbar-width: none;
+    }
+
+    .paintings-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Individual Painting Card (All start level by default) */
+    .painting-card {
+      flex: 0 0 clamp(275px, 30vw, 350px);
+      scroll-snap-align: center;
+      border-radius: 14px 14px 20px 20px;
+      background-color: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      opacity: 0.88;
+      transform: translateY(0) scale(1);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        box-shadow 0.55s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Active Card When Scrolling Horizontally */
+    .painting-card.is-elevated {
+      opacity: 1;
+      transform: translateY(-18px) scale(1.03);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+      z-index: 2;
+    }
+
+    /* Elevation on Cursor Hover */
+    .painting-card:hover {
+      opacity: 1;
+      transform: translateY(-22px) scale(1.04);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.2);
+      z-index: 3;
+    }
+
+    .painting-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 14px 14px 0 0;
+      background-color: #f4f2ee;
+    }
+
+    .painting-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .painting-card:hover .painting-frame img {
+      transform: scale(1.04);
+    }
+
+    /* Bottom Strip Curved on Bottom Corners */
+    .painting-strip {
+      background-color: #111111;
+      color: #ffffff;
+      padding: 1.15rem 1.35rem 1.25rem;
+      border-radius: 0 0 20px 20px;
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .painting-title {
+      font-family: "Raleway", sans-serif;
+      font-weight: 400;
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.3rem;
+      color: #ffffff;
+    }
+
+    .painting-subtitle {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Subtle Slider Navigation Controls */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .slider-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      color: inherit;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-family: "Raleway", sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .slider-btn:hover {
+      background-color: #111111;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .slider-hint {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    /* Connect Section */
+    .content-section {
+      min-height: 65vh;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
+
+    .content-section h2 {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .content-section p {
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      max-width: 600px;
+      opacity: 0.75;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+    }
+
+    /* Keyframe Animations */
+    @keyframes navFadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Opacity increased by 25% (0.24 -> 0.49) */
+    @keyframes bgTextureFade {
+      to { opacity: 0.49; }
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes titleFadeIn {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cueFadeIn {
+      to { opacity: 0.65; }
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { transform: scaleY(0.7); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 0.9; }
+    }
+
+    @media (max-width: 860px) {
+      .intro-section {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .intro-left-box {
+        justify-content: center;
+        transform: translateX(-40px);
+      }
+      .artist-photo-fade {
+        max-width: 340px;
+      }
+      .intro-right-box {
+        justify-self: center;
+        text-align: center;
+        transform: translateX(40px);
+      }
+      .quote-divider {
+        margin: 0 auto 1.75rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 1.1rem 5%;
+      }
+      .nav-logo {
+        font-size: 1.55rem;
+      }
+      .nav-links {
+        gap: 1.15rem;
+      }
+      .nav-links a {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+      }
+      .painting-card {
+        flex: 0 0 265px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Header Menu Bar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">Knack of Art</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#store">Store</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Opening Dark Screen with Faded background.jpg -->
+  <section class="hero-dark" id="home">
+    <div class="hero-bg-texture" aria-hidden="true"></div>
+    <p class="welcome-text">WELCOME TO</p>
+    <h1 class="brand-title">Knack of Art</h1>
+    <p class="byline-text">By Ashutosh</p>
+
+    <div class="scroll-cue" id="scrollCue">
+      <span></span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Smooth Scroll Transition Space -->
+  <div class="transition-runway"></div>
+
+  <!-- White Canvas Sections -->
+  <main class="canvas-light">
+    <!-- Left Photo + Right-Swipe Quote & Introduction -->
+    <section class="intro-section" id="about">
+      <div class="intro-left-box reveal-on-scroll">
+        <img
+          src="artist.jpg"
+          alt="Ashutosh painting Flute of Divine on canvas"
+          class="artist-photo-fade"
+        />
+      </div>
+
+      <div class="intro-right-box reveal-on-scroll">
+        <blockquote class="art-quote">
+          “Painting soul and emotions onto canvas”
+        </blockquote>
+        <div class="quote-divider"></div>
+
+        <p class="artist-bio">
+          Hi, I am Ashutosh, acrylic artist by passion. Do check out my latest artworks below. Interested to purchase one? Check out the <a href="#store">store</a> for more such artworks and their details.
+        </p>
+
+        <div class="custom-inquiry">
+          <p class="custom-heading">For custom artworks</p>
+          <p>
+            DM me on my <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram page</a>.<br />
+            Mail me — <a href="mailto:knackofart.official@gmail.com">knackofart.official@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Section -->
+    <section class="store-section" id="store">
+      <div class="store-header">
+        <h2>Store</h2>
+        <div class="section-divider"></div>
+        <p class="store-subtext">Original Acrylic Works on Canvas</p>
+      </div>
+
+      <!-- Unified Bottom-to-Up Fade-In Container -->
+      <div class="gallery-reveal-wrapper" id="storeGalleryReveal">
+        <div class="paintings-track" id="paintingsTrack">
+          <!-- Painting 1 (Starts level; elevates on hover or scroll) -->
+          <article class="painting-card" data-index="0">
+            <div class="painting-frame">
+              <img src="painting1.jpg" alt="DANCE OF DIVINE - A Six-Finger Dancer" />
+            </div>
+            <div class="painting-strip">
+              <h3 class="painting-title">DANCE OF DIVINE</h3>
+              <p class="painting-subtitle">A Six-Finger Dancer</p>
+            </div>
+          </article>
+
+          <!-- Painting 2 -->
+          <article class="painting-card" data-index="1">
+            <div class="painting-frame">
+              <img src="painting2.jpg" alt="Ganesha - Richness of colours" />
+            </div>
+            <div class="painting-strip">
+              <h3 class="painting-title">Ganesha</h3>
+              <p class="painting-subtitle">Richness of colours</p>
+            </div>
+          </article>
+
+          <!-- Painting 3 -->
+          <article class="painting-card" data-index="2">
+            <div class="painting-frame">
+              <img src="painting3.jpg" alt="Exquisite Peacock - A National bird" />
+            </div>
+            <div class="painting-strip">
+              <h3 class="painting-title">Exquisite Peacock</h3>
+              <p class="painting-subtitle">A National bird</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" id="prevPainting" aria-label="Previous painting">&#8592;</button>
+          <span class="slider-hint">Scroll or Hover to Explore</span>
+          <button type="button" class="slider-btn" id="nextPainting" aria-label="Next painting">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section class="content-section" id="connect">
+      <h2>Connect</h2>
+      <div class="section-divider"></div>
+      <p>Reach out for commissioned artwork, custom portraits, or collaborations.</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Ashutosh Sharma. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const body = document.body;
+    const navbar = document.getElementById("navbar");
+    const scrollCue = document.getElementById("scrollCue");
+    let ticking = false;
+
+    function updateBackgroundOnScroll() {
+      const scrollY = window.scrollY;
+      const transitionDistance = window.innerHeight * 0.95;
+      const progress = Math.min(Math.max(scrollY / transitionDistance, 0), 1);
+
+      const eased = progress < 0.5
+        ? 2 * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+      const bgVal = Math.round(eased * 255);
+      const textVal = 255 - bgVal;
+
+      body.style.backgroundColor = `rgb(${bgVal}, ${bgVal}, ${bgVal})`;
+      body.style.color = `rgb(${textVal}, ${textVal}, ${textVal})`;
+
+      navbar.style.backgroundColor = `rgba(${bgVal}, ${bgVal}, ${bgVal}, 0.72)`;
+      navbar.style.borderBottomColor = `rgba(${textVal}, ${textVal}, ${textVal}, 0.12)`;
+
+      if (scrollY > 10) {
+        scrollCue.style.animation = "none";
+        scrollCue.style.opacity = Math.max(0.65 * (1 - progress * 3), 0);
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateBackgroundOnScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateBackgroundOnScroll();
+
+    // Observer for Left/Right Intro Elements & Bottom-to-Up Store Gallery
+    const revealElements = document.querySelectorAll(".reveal-on-scroll, #storeGalleryReveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Store Horizontal Scroll: Elevates cards when actively scrolling left-to-right
+    const paintingsTrack = document.getElementById("paintingsTrack");
+    const paintingCards = Array.from(document.querySelectorAll(".painting-card"));
+    const prevBtn = document.getElementById("prevPainting");
+    const nextBtn = document.getElementById("nextPainting");
+    let activeCardIndex = 0;
+
+    function setActiveCard(index, clearAll = false) {
+      if (clearAll) {
+        paintingCards.forEach((card) => card.classList.remove("is-elevated"));
+        activeCardIndex = 0;
+        return;
+      }
+      activeCardIndex = Math.max(0, Math.min(index, paintingCards.length - 1));
+      paintingCards.forEach((card, i) => {
+        card.classList.toggle("is-elevated", i === activeCardIndex);
+      });
+    }
+
+    function updateElevatedCardOnHorizontalScroll() {
+      // Keep all cards level at the initial resting position (no default elevation on Painting 1)
+      if (paintingsTrack.scrollLeft <= 12) {
+        setActiveCard(0, true);
+        return;
+      }
+
+      const trackRect = paintingsTrack.getBoundingClientRect();
+      const focalX = trackRect.left + trackRect.width * 0.45;
+      let closestIdx = 0;
+      let minDistance = Infinity;
+
+      paintingCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(cardCenter - focalX);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveCard(closestIdx, false);
+    }
+
+    paintingsTrack.addEventListener("scroll", () => {
+      window.requestAnimationFrame(updateElevatedCardOnHorizontalScroll);
+    }, { passive: true });
+
+    // Allow vertical mouse wheel over the paintings row to glide horizontally left-to-right
+    paintingsTrack.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const maxScroll = paintingsTrack.scrollWidth - paintingsTrack.clientWidth;
+        const atStart = paintingsTrack.scrollLeft <= 1 && e.deltaY < 0;
+        const atEnd = paintingsTrack.scrollLeft >= maxScroll - 1 && e.deltaY > 0;
+        if (!atStart && !atEnd) {
+          e.preventDefault();
+          paintingsTrack.scrollLeft += e.deltaY * 1.15;
+        }
+      }
+    }, { passive: false });
+
+    function scrollToCard(index) {
+      const clamped = Math.max(0, Math.min(index, paintingCards.length - 1));
+      const target = paintingCards[clamped];
+      if (!target) return;
+      if (clamped === 0) {
+        paintingsTrack.scrollTo({ left: 0, behavior: "smooth" });
+        setActiveCard(0, true);
+        return;
+      }
+      const offset = target.offsetLeft - paintingsTrack.offsetLeft - 48;
+      paintingsTrack.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+      setActiveCard(clamped, false);
+    }
+
+    prevBtn.addEventListener("click", () => scrollToCard(activeCardIndex - 1));
+    nextBtn.addEventListener("click", () => scrollToCard(activeCardIndex + 1));
+    paintingCards.forEach((card, idx) => {
+      card.addEventListener("click", () => scrollToCard(idx));
+    });
+  </script>
+</body>
+</html>
