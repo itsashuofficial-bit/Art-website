@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Knack of Art | By Ashutosh</title>
 
-  <!-- Google Fonts: Raleway (Light geometric sans matching 'Alice') + Great Vibes (Calligraphy) -->
+  <!-- Google Fonts: Raleway + Great Vibes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -94,7 +94,7 @@
       width: 100%;
     }
 
-    /* 1. Opening Black Hero Section */
+    /* 1. Opening Black Hero Section with Faded background.jpg Texture */
     .hero-dark {
       min-height: 100vh;
       display: flex;
@@ -291,15 +291,13 @@
     .artist-bio {
       font-family: "Raleway", sans-serif;
       font-weight: 300;
-      font-size: clamp(1rem, 1.45vw, 1.12rem);
-      line-height: 1.9;
+      font-size: clamp(1rem, 1.45vw, 1.14rem);
+      line-height: 1.95;
       letter-spacing: 0.03em;
-      margin-bottom: 1.75rem;
       opacity: 0.88;
     }
 
-    .artist-bio a,
-    .custom-inquiry a {
+    .artist-bio a {
       color: inherit;
       text-decoration: none;
       border-bottom: 1px solid currentColor;
@@ -308,27 +306,8 @@
       transition: opacity 0.25s ease;
     }
 
-    .artist-bio a:hover,
-    .custom-inquiry a:hover {
+    .artist-bio a:hover {
       opacity: 0.6;
-    }
-
-    .custom-inquiry {
-      font-family: "Raleway", sans-serif;
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.35vw, 1.05rem);
-      line-height: 2;
-      letter-spacing: 0.04em;
-      opacity: 0.85;
-    }
-
-    .custom-heading {
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      margin-bottom: 0.35rem;
-      opacity: 0.7;
     }
 
     /* 4. Featured Artworks Section: Bottom-to-Up Slider & Sequential Elevation */
@@ -341,7 +320,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6rem 0 4rem;
+      padding: 6rem 0 5rem;
     }
 
     .featured-header {
@@ -480,7 +459,7 @@
       color: rgba(255, 255, 255, 0.75);
     }
 
-    /* Slider Controls & Visit Store CTA */
+    /* Slider Controls & Explore Store CTA */
     .slider-controls {
       display: flex;
       align-items: center;
@@ -519,19 +498,19 @@
     }
 
     .visit-store-wrap {
-      margin-top: 2.5rem;
+      margin-top: 2.75rem;
       text-align: center;
     }
 
     .visit-store-btn {
       display: inline-block;
-      padding: 0.9rem 2.4rem;
+      padding: 0.95rem 2.6rem;
       border: 1px solid #111111;
       color: #111111;
       text-decoration: none;
       font-family: "Raleway", sans-serif;
       font-weight: 400;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       border-radius: 999px;
@@ -544,40 +523,9 @@
       transform: translateY(-2px);
     }
 
-    /* Connect Section */
-    .content-section {
-      min-height: 60vh;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5rem 1rem;
-    }
-
-    .content-section h2 {
-      font-family: "Raleway", sans-serif;
-      font-weight: 200;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-    }
-
-    .content-section p {
-      font-weight: 300;
-      font-size: 1.05rem;
-      line-height: 1.85;
-      max-width: 600px;
-      opacity: 0.75;
-    }
-
     footer {
       text-align: center;
-      padding: 2rem 1rem 1rem;
+      padding: 2rem 1rem 1.25rem;
       border-top: 1px solid rgba(0, 0, 0, 0.12);
       font-size: 0.85rem;
       font-weight: 300;
@@ -667,7 +615,7 @@
       <ul class="nav-links">
         <li><a href="index.html#home" class="active">Home</a></li>
         <li><a href="store.html">Store</a></li>
-        <li><a href="index.html#connect">Connect</a></li>
+        <li><a href="connect.html">Connect</a></li>
       </ul>
     </nav>
   </header>
@@ -709,14 +657,6 @@
         <p class="artist-bio">
           Hi, I am Ashutosh, acrylic artist by passion. Do check out my latest artworks below. Interested to purchase one? Check out the <a href="store.html">store</a> for more such artworks and their details.
         </p>
-
-        <div class="custom-inquiry">
-          <p class="custom-heading">For custom artworks</p>
-          <p>
-            DM me on my <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram page</a>.<br />
-            Mail me — <a href="mailto:knackofart.official@gmail.com">knackofart.official@gmail.com</a>
-          </p>
-        </div>
       </div>
     </section>
 
@@ -772,20 +712,13 @@
         </div>
 
         <div class="visit-store-wrap">
-          <a href="store.html" class="visit-store-btn">Explore Store &amp; Details</a>
+          <a href="store.html" class="visit-store-btn">Explore Store</a>
         </div>
       </div>
     </section>
 
-    <!-- Connect Section -->
-    <section class="content-section" id="connect">
-      <h2>Connect</h2>
-      <div class="section-divider"></div>
-      <p>Reach out for commissioned artwork, custom portraits, or collaborations.</p>
-    </section>
-
     <footer>
-      <p>&copy; 2026 Ashutosh Sharma. All Rights Reserved.</p>
+      <p>&copy; 2026 Knack of Art. All rights reserved.</p>
     </footer>
   </main>
 

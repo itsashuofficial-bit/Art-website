@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect | Knack of Art by Ashutosh</title>
+
+  <!-- Google Fonts: Raleway + Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:wght@200;300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: "Raleway", sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Menu Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.35rem 6%;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      animation: fadeIn 0.9s ease forwards 0.1s;
+    }
+
+    .nav-logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.85rem;
+      text-decoration: none;
+      color: #111111;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111111;
+      font-family: "Raleway", sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: #111111;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Main Connect Section */
+    .connect-main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 9rem 6% 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .connect-header {
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: slideUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+    }
+
+    .connect-header h1 {
+      font-family: "Raleway", sans-serif;
+      font-weight: 200;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .title-divider {
+      width: 65px;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.3);
+      margin: 0 auto 1.1rem;
+    }
+
+    .connect-header p {
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      opacity: 0.68;
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    /* Social & Email Connect Cards */
+    .connect-cards {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .connect-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.75rem 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      opacity: 0;
+      transform: translateY(28px);
+      animation: slideUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        background-color 0.35s ease,
+        color 0.35s ease;
+    }
+
+    .connect-card:nth-child(1) { animation-delay: 0.35s; }
+    .connect-card:nth-child(2) { animation-delay: 0.5s; }
+
+    .connect-card:hover {
+      transform: translateY(-10px);
+      background-color: #111111;
+      color: #ffffff;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .connect-card:hover .icon-circle {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: scale(1.06);
+    }
+
+    .icon-circle svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .connect-platform {
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.45rem;
+    }
+
+    .connect-handle {
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUpFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 1.1rem 5%;
+      }
+      .nav-logo {
+        font-size: 1.55rem;
+      }
+      .nav-links {
+        gap: 1.15rem;
+      }
+      .nav-links a {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Header Menu Bar -->
+  <header class="navbar">
+    <a href="index.html#home" class="nav-logo">Knack of Art</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="connect.html" class="active">Connect</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Connect Section -->
+  <main class="connect-main">
+    <div class="connect-header">
+      <h1>Connect</h1>
+      <div class="title-divider"></div>
+      <p>For custom commissions, original artwork inquiries, or collaborations, reach out directly below.</p>
+    </div>
+
+    <section class="connect-cards" aria-label="Direct contact channels">
+      <!-- Instagram Card -->
+      <a
+        href="https://www.instagram.com/knack_of_art"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="connect-card"
+      >
+        <div class="icon-circle" aria-hidden="true">
+          <!-- Crisp Vector Instagram Logo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </div>
+        <span class="connect-platform">Instagram</span>
+        <span class="connect-handle">Knack Of Art</span>
+      </a>
+
+      <!-- Gmail Card -->
+      <a href="mailto:knackofart.official@gmail.com" class="connect-card">
+        <div class="icon-circle" aria-hidden="true">
+          <!-- Crisp Vector Gmail Envelope Logo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <span class="connect-platform">Gmail</span>
+        <span class="connect-handle">knackofart.official@gmail.com</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Knack of Art. All rights reserved.</p>
+  </footer>
+</body>
+</html>
